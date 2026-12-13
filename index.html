@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <meta name="description" content="Portfolio artístico interactivo. Explorá mis obras dentro de una PlayStation 2.">
+  <title>PORTAFOLIO — PS2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section class="intro screen active" id="intro" aria-label="PlayStation 2">
+      <div class="intro-top"><span>SONY COMPUTER ENTERTAINMENT</span><span>PRESS TO START</span></div>
+      <div class="console-scene">
+        <div class="console">
+          <div class="console-base">
+            <div class="console-mark">PS<span>2</span></div>
+            <div class="power-light"></div>
+            <div class="eject-mark">EJECT</div>
+          </div>
+          <div class="disc-well">
+            <div class="disc">
+              <div class="disc-label">PORTA<br>FOLIO</div>
+              <div class="disc-hole"></div>
+            </div>
+          </div>
+          <button class="lid" id="closeLid" aria-label="Cerrar la tapa de la PlayStation">
+            <span class="lid-logo">PlayStation <b>2</b></span>
+            <span class="lid-shine"></span>
+          </button>
+        </div>
+        <p class="intro-hint" id="introHint">HACÉ CLIC EN LA TAPA PARA CERRARLA</p>
+      </div>
+      <div class="intro-bottom"><span>MEMORY CARD SLOT 1</span><span>© 2026 — ART PORTFOLIO</span></div>
+    </section>
+
+    <section class="boot screen" id="boot" aria-label="Cargando">
+      <div class="boot-mark">PlayStation<span>2</span></div>
+      <div class="boot-loader"><i></i></div>
+      <p>LEYENDO DISCO...</p>
+    </section>
+
+    <section class="browser screen" id="browser" aria-label="Menú principal">
+      <header class="browser-header">
+        <div class="browser-brand"><span class="tiny-ps">PS<span>2</span></span><span> navegador</span></div>
+        <div class="browser-clock">SYSTEM MENU <span>•</span> PORTFOLIO DISC</div>
+      </header>
+      <div class="browser-content">
+        <div class="browser-heading">
+          <p class="eyebrow">PLAYSTATION 2 / MAIN MENU</p>
+          <h1>¿Qué querés explorar?</h1>
+          <p class="subheading">Seleccioná un elemento para acceder a los archivos.</p>
+        </div>
+        <nav class="menu-orbit" aria-label="Secciones del portfolio">
+          <button class="menu-item selected" data-section="obras">
+            <span class="menu-icon disc-icon"><i></i></span><span class="menu-copy"><b>DISCO</b><small>Galería de obras</small></span><span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" data-section="sobre-mi">
+            <span class="menu-icon memory-icon"><i></i><i></i></span><span class="menu-copy"><b>MEMORY CARD</b><small>Sobre mí</small></span><span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" data-section="logros">
+            <span class="menu-icon trophy-icon">★</span><span class="menu-copy"><b>LOGROS</b><small>Exhibiciones y proyectos</small></span><span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" data-section="contacto">
+            <span class="menu-icon controller-icon">✣</span><span class="menu-copy"><b>CONFIGURACIÓN</b><small>Contacto y redes</small></span><span class="menu-arrow">›</span>
+          </button>
+        </nav>
+        <div class="browser-orb orb-one"></div><div class="browser-orb orb-two"></div>
+        <div class="browser-footer"><span>▲ ▼ SELECT</span><span>✕ ENTER</span><span>◯ BACK</span><span class="footer-right">PLAYSTATION 2 SYSTEM BROWSER</span></div>
+      </div>
+    </section>
+
+    <section class="library screen" id="library" aria-label="Galería de obras">
+      <header class="page-header">
+        <button class="back-button" data-back="browser">← MENÚ</button>
+        <div><span class="eyebrow">DISC 01 / CONTENTS</span><h2>Galería de obras</h2></div>
+        <span class="file-count">04 ARCHIVOS</span>
+      </header>
+      <p class="page-intro">Seleccioná una obra para abrir su archivo.</p>
+      <div class="art-grid" id="artGrid"></div>
+      <footer class="page-footer"><span>✕ ABRIR ARCHIVO</span><span>◯ VOLVER AL MENÚ</span></footer>
+    </section>
+
+    <section class="detail screen" id="detail" aria-label="Detalle de la obra">
+      <header class="page-header">
+        <button class="back-button" data-back="library">← GALERÍA</button>
+        <div><span class="eyebrow" id="detailCode">DISC 01 / FILE 001</span><h2 id="detailTitle">Nombre de la obra</h2></div>
+        <span class="file-count">FILE DATA</span>
+      </header>
+      <div class="detail-layout">
+        <div class="detail-art" id="detailArt"><span>PREVIEW</span></div>
+        <div class="detail-info">
+          <p class="eyebrow">INFORMACIÓN DEL ARCHIVO</p>
+          <dl>
+            <div><dt>TÉCNICA</dt><dd id="detailTechnique">Acrílico sobre lienzo</dd></div>
+            <div><dt>MEDIDAS</dt><dd id="detailSize">50 × 70 cm</dd></div>
+            <div><dt>AÑO</dt><dd id="detailYear">2026</dd></div>
+            <div><dt>DISPONIBILIDAD</dt><dd id="detailAvailability">Consultar</dd></div>
+          </dl>
+          <div class="process"><p class="eyebrow">PROCESO CREATIVO</p><p id="detailDescription">Acá vas a poder contar cómo surgió la idea, qué materiales utilizaste y cómo fue el proceso de realización.</p></div>
+          <div class="detail-actions"><button class="back-button" data-back="library">← VOLVER A LAS OBRAS</button><button class="next-button" id="nextArt">SIGUIENTE OBRA →</button></div>
+        </div>
+      </div>
+      <footer class="page-footer"><span>ART PORTFOLIO / PS2 INTERFACE</span><span>◯ VOLVER</span></footer>
+    </section>
+
+    <section class="simple-page screen" id="simplePage">
+      <header class="page-header">
+        <button class="back-button" data-back="browser">← MENÚ</button>
+        <div><span class="eyebrow" id="simpleEyebrow">MEMORY CARD</span><h2 id="simpleTitle">Sobre mí</h2></div>
+      </header>
+      <div class="simple-content" id="simpleContent"></div>
+      <footer class="page-footer"><span>PS2 SYSTEM BROWSER</span><span>◯ VOLVER AL MENÚ</span></footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
