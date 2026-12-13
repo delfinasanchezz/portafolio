@@ -7,7 +7,9 @@ const closeLid = document.getElementById("closeLid");
 closeLid.addEventListener("click", () => {
   if (closeLid.classList.contains("closed")) return;
   closeLid.classList.add("closed");
-  document.getElementById("introHint").textContent = "LEYENDO DISCO...";
+  document.querySelector(".photo-wrap").classList.add("reading");
+  closeLid.textContent = "LEYENDO DISCO...";
+  document.getElementById("introHint").textContent = "EL DISCO ESTÁ GIRANDO...";
   setTimeout(() => showScreen("boot"), 1050);
   setTimeout(() => showScreen("browser"), 3100);
 });
