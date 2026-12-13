@@ -127,3 +127,12 @@
   .menu-icon{width:62px;height:62px}
   .browser-content{padding:35px 20px 0}
 }
+
+/* Fotografía real de la consola enviada como referencia */
+.photo-scene{gap:0}
+.photo-wrap{width:min(92vw,1050px);position:relative;display:flex;align-items:center;justify-content:center}
+.console-photo{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;filter:drop-shadow(0 24px 25px #16151b35)}
+.photo-start{position:absolute;right:4%;bottom:5%;padding:14px 20px;background:#17191f;color:#fff;border:1px solid #7d8494;font:600 11px var(--mono);letter-spacing:.12em;cursor:pointer;box-shadow:0 5px 16px #0005}
+.photo-start:hover{background:#303b58;border-color:#b7c5e7}
+.photo-scene .intro-hint{margin-top:18px}
+@media(max-width:650px){.photo-wrap{width:100%}.console-photo{max-height:58vh}.photo-start{right:3%;bottom:2%;font-size:9px;padding:10px 12px}}
