@@ -183,3 +183,35 @@ body{
 @media(prefers-reduced-motion:reduce){
   .art-thumb{transition:none}
 }
+
+
+/* Al iniciar, el disco de la foto gira mientras la consola lo lee */
+.photo-wrap::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:52.4%;
+  top:34.8%;
+  width:26.5%;
+  height:21.4%;
+  border-radius:50%;
+  opacity:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 50%,#e6e5f2 0 4%,#5b5677 4.5% 8%,transparent 8.5%),
+    conic-gradient(from 0deg,#271b83,#8754dc,#1c54c9,#c04acb,#292080,#42a9e9,#271b83);
+  border:2px solid #8e85bd;
+  box-shadow:inset 0 0 12px #fff7,0 0 8px #17104788;
+}
+.photo-wrap.reading::after{
+  opacity:1;
+  animation:photoDiscSpin 1.05s linear infinite;
+}
+.photo-wrap.reading .photo-start{
+  opacity:.7;
+  cursor:wait;
+}
+@keyframes photoDiscSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
