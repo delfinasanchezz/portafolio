@@ -48,14 +48,46 @@ function openArtwork(index) {
 }
 document.getElementById("nextArt").addEventListener("click", () => openArtwork((currentArtwork+1)%artworks.length));
 document.querySelectorAll("[data-back]").forEach(button => button.addEventListener("click", () => showScreen(button.dataset.back)));
-document.querySelectorAll(".menu-item").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".menu-item").forEach(item => item.classList.remove("selected"));
-    button.classList.add("selected");
-    const section = button.dataset.section;
-    if (section === "obras") showScreen("library");
-    else openSimpleSection(section);
+const menuItems = [...document.querySelectorAll(".menu-item")];
+let selectedMenuIndex = Math.max(0, menuItems.findIndex(item => item.classList.contains("selected")));
+
+function selectMenuItem(index, moveFocus = false) {
+  selectedMenuIndex = (index + menuItems.length) % menuItems.length;
+  menuItems.forEach((item, i) => {
+    item.classList.toggle("selected", i === selectedMenuIndex);
   });
+  if (moveFocus) menuItems[selectedMenuIndex].focus();
+}
+
+function activateMenuItem(index = selectedMenuIndex) {
+  const button = menuItems[index];
+  if (!button) return;
+  selectMenuItem(index);
+  const section = button.dataset.section;
+  if (section === "obras") showScreen("library");
+  else openSimpleSection(section);
+}
+
+menuItems.forEach((button, index) => {
+  button.addEventListener("mouseenter", () => selectMenuItem(index));
+  button.addEventListener("focus", () => selectMenuItem(index));
+  button.addEventListener("click", () => activateMenuItem(index));
+});
+
+// Navegación estilo PS2: flechas para moverse y Enter para abrir.
+document.addEventListener("keydown", event => {
+  if (!document.getElementById("browser").classList.contains("active")) return;
+
+  if (["ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"].includes(event.key)) {
+    event.preventDefault();
+    const direction = (event.key === "ArrowUp" || event.key === "ArrowLeft") ? -1 : 1;
+    selectMenuItem(selectedMenuIndex + direction, true);
+  } else if (event.key === "Enter" || event.key === " ") {
+    if (menuItems.includes(document.activeElement) || document.activeElement === document.body) {
+      event.preventDefault();
+      activateMenuItem();
+    }
+  }
 });
 function openSimpleSection(section) {
   const content = document.getElementById("simpleContent");
