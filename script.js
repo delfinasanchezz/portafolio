@@ -8,7 +8,6 @@ closeLid.addEventListener("click", () => {
   if (closeLid.classList.contains("closed")) return;
   closeLid.classList.add("closed");
   document.getElementById("introHint").textContent = "LEYENDO DISCO...";
-  document.querySelector(".disc").classList.add("spinning");
   setTimeout(() => showScreen("boot"), 1050);
   setTimeout(() => showScreen("browser"), 3100);
 });
